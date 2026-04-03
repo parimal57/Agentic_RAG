@@ -1,12 +1,15 @@
+import sys
 import tempfile
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 import streamlit as st
 
-from src.config import SUPPORTED_PROVIDERS, DEFAULT_MODELS
-from src.document_loader import chunk_documents, load_documents
-from src.graph.workflow import build_workflow
-from src.vectorstore import add_documents, get_retriever, get_vectorstore
+from config import SUPPORTED_PROVIDERS, DEFAULT_MODELS
+from document_loader import chunk_documents, load_documents
+from graph.workflow import build_workflow
+from vectorstore import add_documents, get_retriever, get_vectorstore
 
 st.set_page_config(page_title="CRAG Assistant", layout="wide")
 st.title("Corrective RAG Assistant")
@@ -24,13 +27,15 @@ with st.sidebar:
     st.divider()
     st.header("Add Documents")
     url_input = st.text_input("URL")
-    uploaded_file = st.file_uploader("Upload PDF / TXT / MD", type=["pdf", "txt", "md"])
+    uploaded_files = st.file_uploader(
+        "Upload PDF / TXT / MD", type=["pdf", "txt", "md"], accept_multiple_files=True
+    )
 
     if st.button("Index Documents"):
         sources = []
         if url_input.strip():
             sources.append(url_input.strip())
-        if uploaded_file:
+        for uploaded_file in uploaded_files:
             suffix = Path(uploaded_file.name).suffix
             with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
                 tmp.write(uploaded_file.read())

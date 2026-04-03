@@ -1,7 +1,7 @@
 from langgraph.graph import StateGraph, END
-from src.graph.state import GraphState
-from src.graph.nodes import make_nodes
-from src.graph.edges import route_after_grading, route_after_hallucination_check
+from graph.state import GraphState
+from graph.nodes import make_nodes
+from graph.edges import route_after_grading, route_after_hallucination_check
 
 
 def build_workflow(retriever, provider: str = None, model: str = None):

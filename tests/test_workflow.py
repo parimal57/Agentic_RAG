@@ -1,5 +1,10 @@
-from src.graph.edges import route_after_grading, route_after_hallucination_check
-from src.graph.state import GraphState
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+
+from graph.edges import route_after_grading, route_after_hallucination_check
+from graph.state import GraphState
 
 
 def _state(**kwargs) -> GraphState:

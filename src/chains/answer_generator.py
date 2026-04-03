@@ -1,6 +1,6 @@
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
-from src.config import LLMFactory
+from config import LLMFactory
 
 _PROMPT = ChatPromptTemplate.from_messages([
     ("system", (

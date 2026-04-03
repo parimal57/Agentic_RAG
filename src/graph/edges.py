@@ -1,4 +1,4 @@
-from src.graph.state import GraphState
+from graph.state import GraphState
 
 MAX_RETRIES = 2
 
