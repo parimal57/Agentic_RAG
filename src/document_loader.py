@@ -37,6 +37,6 @@ def load_directory(dir_path: str) -> list:
     return documents
 
 
-def chunk_documents(documents: list, chunk_size: int = 1000, chunk_overlap: int = 200) -> list:
+def chunk_documents(documents: list, chunk_size: int = 1500, chunk_overlap: int = 300) -> list:
     splitter = RecursiveCharacterTextSplitter(chunk_size=chunk_size, chunk_overlap=chunk_overlap)
     return splitter.split_documents(documents)

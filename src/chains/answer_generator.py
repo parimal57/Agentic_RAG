@@ -14,7 +14,10 @@ _PROMPT = ChatPromptTemplate.from_messages([
 
 
 def format_docs(docs) -> str:
-    return "\n\n".join(doc.page_content for doc in docs)
+    return "\n\n".join(
+        f"[Source: {doc.metadata.get('source', 'Unknown')}]\n{doc.page_content}"
+        for doc in docs
+    )
 
 
 def get_answer_generator(provider: str = None, model: str = None):
