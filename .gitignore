@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+env/
+
+# Environment
+.env
+
+# Chroma persistence
+data/chroma/
+
+# IDE
+.vscode/
+.idea/
